@@ -34,7 +34,6 @@ class TriviaService {
 
     final decoded = jsonDecode(response.body);
 
-    // API returns a plain JSON array.
     final List<dynamic> list;
     if (decoded is List) {
       list = decoded;

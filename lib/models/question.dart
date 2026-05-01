@@ -3,9 +3,9 @@ class Question {
   final String question;
   final String category;
   final String difficulty;
-  final List<String> answers;      // non-null answer texts
-  final List<String> answerKeys;   // matching keys e.g. "answer_a"
-  final String correctKey;         // e.g. "answer_a"
+  final List<String> answers;
+  final List<String> answerKeys;
+  final String correctKey;
 
   const Question({
     required this.id,
@@ -27,16 +27,14 @@ class Question {
     for (final entry in rawAnswers.entries) {
       final text = entry.value as String?;
       if (text != null && text.isNotEmpty) {
-        keys.add(entry.key);       // e.g. "answer_a"
+        keys.add(entry.key);
         texts.add(text);
       }
     }
 
-    // Find which key is correct.
     String correctKey = keys.isNotEmpty ? keys.first : '';
     for (final entry in correctAnswers.entries) {
       if (entry.value == 'true') {
-        // correct_answers key is "answer_a_correct" → strip "_correct"
         correctKey =
             entry.key.replaceAll('_correct', '');
         break;

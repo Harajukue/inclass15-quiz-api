@@ -20,10 +20,9 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _isLoading = true;
   String? _error;
 
-  // Per-question state
-  String? _selectedKey;        // answer key the user tapped
+  String? _selectedKey;
   bool _answered = false;
-  List<int> _shuffledIndices = []; // shuffled once per question
+  List<int> _shuffledIndices = [];
 
   String _category = 'Programming';
   String _difficulty = 'Easy';
@@ -145,7 +144,6 @@ class _QuizScreenState extends State<QuizScreen> {
         backgroundColor: scheme.primaryContainer,
         foregroundColor: scheme.onPrimaryContainer,
         actions: [
-          // Settings: category + difficulty picker
           PopupMenuButton<String>(
             icon: const Icon(Icons.tune),
             onSelected: (val) {
@@ -169,7 +167,6 @@ class _QuizScreenState extends State<QuizScreen> {
       ),
       body: Column(
         children: [
-          // Progress bar
           LinearProgressIndicator(
             value: (_currentIndex + 1) / _questions.length,
             minHeight: 6,
@@ -183,7 +180,6 @@ class _QuizScreenState extends State<QuizScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Question counter + meta
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -212,7 +208,6 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Question text
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
@@ -228,7 +223,6 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                   const SizedBox(height: 20),
 
-                  // Answer buttons (shuffled)
                   ...List.generate(_shuffledIndices.length, (i) {
                     final idx = _shuffledIndices[i];
                     final key = q.answerKeys[idx];
@@ -271,7 +265,6 @@ class _QuizScreenState extends State<QuizScreen> {
 
                   const SizedBox(height: 8),
 
-                  // Next button — only visible after answering
                   if (_answered)
                     FilledButton.icon(
                       onPressed: _next,
@@ -290,7 +283,6 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           ),
 
-          // Score bar
           Container(
             color: scheme.surfaceContainerHighest,
             padding:
@@ -316,7 +308,6 @@ class _QuizScreenState extends State<QuizScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Loading asset — gives visual state cue
             Image.asset('assets/images/loading.png', width: 80, height: 80),
             const SizedBox(height: 20),
             const CircularProgressIndicator(),

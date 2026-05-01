@@ -1,7 +1,3 @@
-// In-Class Activity #15 — Quiz App with QuizAPI
-// CSC 4360 — Mobile App Development — Spring 2026
-// Luci Liu
-
 import 'package:flutter/material.dart';
 import 'screens/quiz_screen.dart';
 

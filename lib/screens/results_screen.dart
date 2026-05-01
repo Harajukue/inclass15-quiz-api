@@ -38,7 +38,6 @@ class ResultsScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Trophy asset — signals completion and motivates replay
                   Image.asset('assets/images/trophy.png',
                       width: 100, height: 100),
                   const SizedBox(height: 16),
